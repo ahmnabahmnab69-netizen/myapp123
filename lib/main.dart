@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -51,14 +52,14 @@ Future<void> _initializeNotifications() async {
   const AndroidInitializationSettings initializationSettingsAndroid =
       AndroidInitializationSettings('@mipmap/ic_launcher');
 
-  final DarwinInitializationSettings initializationSettingsDarwin =
+  const DarwinInitializationSettings initializationSettingsDarwin =
       DarwinInitializationSettings(
     requestAlertPermission: true,
     requestBadgePermission: true,
     requestSoundPermission: true,
   );
 
-  final InitializationSettings initializationSettings = InitializationSettings(
+  const InitializationSettings initializationSettings = InitializationSettings(
     android: initializationSettingsAndroid,
     iOS: initializationSettingsDarwin,
     macOS: initializationSettingsDarwin,
@@ -391,6 +392,19 @@ class _MyHomePageState extends State<MyHomePage> {
               _loadEverything();
             },
             tooltip: 'Manage Libraries',
+          ),
+          IconButton(
+            icon: const Icon(Icons.history_outlined),
+            onPressed: () {
+              context.push(
+                '/tasks_history',
+                extra: {
+                  'tasks': _tasks,
+                  'libraries': _libraries,
+                },
+              );
+            },
+            tooltip: 'Tasks History',
           ),
           IconButton(
             icon: const Icon(Icons.emoji_events_outlined),
